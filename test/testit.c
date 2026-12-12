@@ -20,7 +20,8 @@ const char* names[] = {
 		"test_write_string",
 		"test_rightshift",
 		"test_complex_protobuf",
-		"test_varint"
+		"test_varint",
+		"test_varint_unsigned_char_boundaries"
 };
 
 int (*funcs[])(void) = {
@@ -29,7 +30,8 @@ int (*funcs[])(void) = {
 		test_write_string,
 		test_rightshift,
 		test_complex_protobuf,
-		test_varint
+		test_varint,
+		test_varint_unsigned_char_boundaries
 };
 
 /**

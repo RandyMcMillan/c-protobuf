@@ -1,8 +1,12 @@
 #include <assert.h>
 #include "varint.h"
 
-static const char MSB = 0x80;
-static const char MSBALL = ~0x7F;
+/* Must be unsigned: on arm64 Linux (and arm32/s390x/ppc) plain char is
+ * unsigned, so `char MSBALL = ~0x7F` truncated to 0x80 and made the encode
+ * loop stop whenever an intermediate 7-bit group had bit 7 clear (e.g.
+ * 302 -> 1 byte, 300000000000 -> 1 byte), corrupting wire lengths/TTLs. */
+static const unsigned char MSB = 0x80;
+static const unsigned long long MSBALL = ~0x7FULL;
 
 static const unsigned long long N1 = 128; // 2 ^ 7
 static const unsigned long long N2 = 16384;
